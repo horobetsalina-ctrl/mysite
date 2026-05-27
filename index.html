@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta charset="windows-1251">
+    <title>Головна сторінка</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript">
+        function showGreeting() {
+            alert("Вітаю на моєму сайті! Бажаю успіхів у вивченні макроекономіки та програмування.");
+        }
+        
+        function showCurrentDate() {
+            var today = new Date();
+            var dateString = today.getDate() + "." + (today.getMonth() + 1) + "." + today.getFullYear();
+            document.getElementById("date-display").innerHTML = "Сьогоднішня дата: " + dateString;
+        }
+    </script>
+</head>
+<body onload="showCurrentDate()"> <a name="top"></a>
+    
+    <h1>Ласкаво просимо на мій сайт!</h1>
+    
+    <div class="content-block">
+        <p>Привіт, я <b>Аліна</b>. Мені 18 років.</p>
+        <p>Я народилася у промисловому серці України — <i>Кривому Розі</i>. До 2022 року моє життя було пов'язане з цим містом, але обставини змусили мене вирушити у подорож Європою.</p>
+        
+        <p id="date-display" style="text-align: center; font-weight: bold; color: #8e44ad;"></p>
+        <div style="text-align: center;">
+            <button class="js-button" onclick="showGreeting()">Натисниии</button>
+        </div>
+
+        <h3>Меню сайту:</h3>
+        <ul>
+            <li><a href="story.html">Мої історії</a></li>
+            <li><a href="skills.html">Мої навички</a></li>
+            <li><a href="contact.html">Зв'язок</a></li>
+        </ul>
+
+        <h3>Відео</h3>
+        <div class="video-container">
+            <p>Відео про Кельн — місто, яке стало моїм новим домом:</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/watch?v=6eLZfe5945E" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        
+        <h3>Мої подорожі</h3>
+        <p style="text-align: center;">Трохи спогадів з мого шляху: Кривий Ріг, Польща та Кельн.</p>
+        <div class="gallery">
+            <img id="img1" src="images/jpg1.jpg" alt="Моменти">
+            <img id="img2" src="images/jpg2.jpg" alt="Моменти">
+            <img id="img3" src="images/jpg3.jpg" alt="Моменти">
+        </div>
+    </div>
+
+    <div class="site-footer">
+        <p>© 2026. Розроблено студенткою ХНУ ім. В.Н. Каразіна: <b>Аліною</b>.</p>
+        <p>Телефон для зв'язку: +49 (945) 146-85-46</p>
+        <p>
+            <a href="https://t.me/telegram" target="_blank">Telegram</a> | 
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </p>
+    </div>
+</body>
+</html>

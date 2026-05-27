@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+/* --- ГЛОБАЛЬНІ ЗМІННІ (СВІТЛИЙ GLASSMORPHISM) --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --text-main: #2c3e50;
+    --text-heading: #1a252f;
+    --accent: #8e44ad;
+    --accent-hover: #9b59b6;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* --- ОСНОВНИЙ ФОН ТА ШРИФТ --- */
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 3vh 5vw;
+    line-height: 1.7;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    color: var(--text-heading);
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+}
+
+h1 {
+    font-size: 2.5em;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background: var(--accent);
+    bottom: -10px;
+    left: 20%;
+    border-radius: 2px;
+}
+
+/* --- КОНТЕЙНЕР-БЛОК (ЕФЕКТ СКЛА) --- */
+.content-block {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: var(--shadow);
+}
+
+/* --- СТИЛІЗАЦІЯ КНОПОК ТА НАВІГАЦІЇ --- */
+.nav-link, ul li a, button.js-button, input[type="button"], input[type="submit"], input[type="reset"] {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 8px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--accent) !important;
+    text-decoration: none;
+    border: 2px solid white;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+
+.nav-link:hover, ul li a:hover, button.js-button:hover, input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+    background: var(--accent);
+    color: white !important;
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(142, 68, 173, 0.3);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* --- ГАЛЕРЕЯ (ЛР 4) - Округлі форми, м'які тіні --- */
+.gallery {
+    position: relative;
+    height: 400px;
+    margin: 50px auto;
+    width: 100%;
+    max-width: 800px;
+}
+
+.gallery img {
+    position: absolute;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+#img1 { z-index: 1; left: 10px; top: 10px; width: 340px; }
+#img2 { z-index: 3; left: 250px; top: 60px; width: 360px; }
+#img3 { z-index: 2; left: 460px; top: -10px; width: 320px; }
+
+.gallery img:hover {
+    transform: scale(1.1) rotate(2deg);
+    z-index: 10 !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border-color: var(--accent);
+}
+
+/* --- КОЛОНКИ (ЛР 4) --- */
+.col-left, .col-right {
+    float: left;
+    width: 48%;
+    padding: 2.5%;
+    box-sizing: border-box; /* Саме цей рядок не дає блокам з'їжджати */
+}
+.col-left { border-right: 2px solid rgba(255, 255, 255, 0.5); }
+.clear { clear: both; }
+
+/* --- ТАБЛИЦІ (ЛР 2) --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 30px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th {
+    background-color: var(--accent);
+    color: white;
+    padding: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.8);
+}
+
+tr:hover td { 
+    background: rgba(255, 255, 255, 0.8); 
+}
+
+/* --- ФОРМИ (ЛР 5) --- */
+fieldset {
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+legend {
+    color: var(--accent);
+    font-weight: 800;
+    background: rgba(255,255,255,0.8);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+input[type="text"], input[type="password"], input[type="search"], textarea, select {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid white;
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 12px 15px;
+    width: 100%;
+    margin: 10px 0 20px 0;
+    font-family: inherit;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(142, 68, 173, 0.2);
+}
+
+/* --- ВІДЕО ТА МАПА --- */
+.video-container iframe, .informer-container iframe {
+    width: 100%;
+    border-radius: 15px;
+    border: 5px solid rgba(255,255,255,0.6);
+    box-shadow: var(--shadow);
+}
+
+/* --- ПІДВАЛ (ЛР 6) --- */
+.site-footer {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    color: var(--text-main);
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+
+.site-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
